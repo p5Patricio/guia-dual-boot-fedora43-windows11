@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guía Dual Boot: Fedora 43 KDE + Windows 11 — Dev & Performance Stack</title>
+<link rel="icon" type="image/svg+xml" href="LogoDark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -456,21 +457,66 @@
   a:hover { text-decoration: underline; }
 
   strong { color: var(--text-bright); }
+
+  /* Language switcher */
+  .lang-switch {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1000;
+    display: flex;
+    gap: 0;
+    background: var(--bg-card, #12121a);
+    border: 1px solid var(--border, #2a2a3d);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.82em;
+    font-weight: 600;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    color: var(--text-dim, #8888a0);
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: inherit;
+    transition: all 0.2s;
+  }
+  .lang-switch button:hover { color: var(--text-bright, #f0f0ff); }
+  .lang-switch button.active { background: var(--accent-blue, #6ea8fe); color: #0a0a0f; }
+
+  [data-lang="en"] { display: none; }
+  html[lang="en"] [data-lang="es"] { display: none; }
+  html[lang="en"] [data-lang="en"] { display: inline; }
+  html[lang="en"] [data-lang="en"].block, html[lang="en"] div[data-lang="en"], html[lang="en"] p[data-lang="en"], html[lang="en"] h1[data-lang="en"], html[lang="en"] h2[data-lang="en"], html[lang="en"] h3[data-lang="en"], html[lang="en"] li[data-lang="en"] { display: block; }
+  html[lang="en"] [data-lang="en"].flex { display: flex; }
+  html[lang="en"] [data-lang="es"] { display: none !important; }
 </style>
 <base target="_blank">
 </head>
 <body>
+<!-- Language Switcher -->
+<div class="lang-switch">
+  <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+  <button id="btn-en" onclick="setLang('en')">EN</button>
+</div>
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <div class="hero">
-  <div class="badge">Guía actualizada — Fedora 43 — Abril 2026</div>
-  <h1>Dual Boot: <span>Fedora 43 KDE</span><br>+ Windows 11</h1>
-  <p class="subtitle">Setup de alto rendimiento para desarrollo full-stack, AI local ligero, y gaming en Windows. Optimizado para fluidez extrema en tu hardware.</p>
+  <div class="badge" data-lang="es">Guía actualizada — Fedora 43 — Abril 2026</div>
+  <div class="badge" data-lang="en">Updated Guide — Fedora 43 — April 2026</div>
+  <h1 data-lang="es">Dual Boot: <span>Fedora 43 KDE</span><br>+ Windows 11</h1>
+  <h1 data-lang="en">Dual Boot: <span>Fedora 43 KDE</span><br>+ Windows 11</h1>
+  <p class="subtitle" data-lang="es">Setup de alto rendimiento para desarrollo full-stack, AI local ligero, y gaming en Windows. Optimizado para fluidez extrema en tu hardware.</p>
+  <p class="subtitle" data-lang="en">High-performance setup for full-stack development, lightweight local AI, and Windows gaming. Optimized for extreme fluidity on your hardware.</p>
   <div class="specs">
     <div class="spec-tag">RTX 4060 8GB</div>
     <div class="spec-tag">32GB RAM</div>
-    <div class="spec-tag">Windows 11 (Gaming)</div>
-    <div class="spec-tag">Fedora 43 + KDE Plasma 6.6</div>
+    <div class="spec-tag" data-lang="es">Windows 11 (Gaming)</div>
+    <div class="spec-tag" data-lang="en">Windows 11 (Gaming)</div>
+    <div class="spec-tag" data-lang="es">Fedora 43 + KDE Plasma 6.6</div>
+    <div class="spec-tag" data-lang="en">Fedora 43 + KDE Plasma 6.6</div>
     <div class="spec-tag">Python · Go · TS · Docker</div>
     <div class="spec-tag">Ollama · CUDA · Claude Code</div>
   </div>
@@ -478,32 +524,51 @@
 
 <!-- ═══════════════════ COMUNIDAD ═══════════════════ -->
 <div style="background: linear-gradient(135deg, rgba(110,168,254,0.06), rgba(196,181,253,0.06)); border: 1px solid var(--border-accent); border-radius: 16px; padding: 24px 32px; margin: 24px auto; max-width: 820px; text-align: center;">
-  <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase;">🙌 Guía gratuita y open-source para la comunidad</p>
-  <p style="font-size: 15px; color: var(--text); margin-bottom: 14px;">Esta guía fue creada para ayudar a desarrolladores hispanohablantes a configurar su entorno de trabajo ideal. Si te sirvió, compartila en tus redes o dejá una ⭐ en el <a href="https://github.com/p5Patricio/guia-dual-boot-fedora43-windows11" style="color: var(--accent-cyan); text-decoration: underline;">repo de GitHub</a>.</p>
+  <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase;" data-lang="es">🙌 Guía gratuita y open-source para la comunidad</p>
+  <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase;" data-lang="en">🙌 Free and open-source guide for the community</p>
+  <p style="font-size: 15px; color: var(--text); margin-bottom: 14px;" data-lang="es">Esta guía fue creada para ayudar a desarrolladores hispanohablantes a configurar su entorno de trabajo ideal. Si te sirvió, compartila en tus redes o dejá una ⭐ en el <a href="https://github.com/p5Patricio/guia-dual-boot-fedora43-windows11" style="color: var(--accent-cyan); text-decoration: underline;">repo de GitHub</a>.</p>
+  <p style="font-size: 15px; color: var(--text); margin-bottom: 14px;" data-lang="en">This guide was created to help Spanish-speaking developers set up their ideal work environment. If it helped you, share it on your networks or leave a ⭐ on the <a href="https://github.com/p5Patricio/guia-dual-boot-fedora43-windows11" style="color: var(--accent-cyan); text-decoration: underline;">GitHub repo</a>.</p>
   <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-green);">💻 Desarrollo</span>
-    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-cyan);">🎮 Gaming</span>
-    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-purple);">🧠 AI Local</span>
-    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-orange);">⚡ Rendimiento</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-green);" data-lang="es">💻 Desarrollo</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-green);" data-lang="en">💻 Development</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-cyan);" data-lang="es">🎮 Gaming</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-cyan);" data-lang="en">🎮 Gaming</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-purple);" data-lang="es">🧠 AI Local</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-purple);" data-lang="en">🧠 Local AI</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-orange);" data-lang="es">⚡ Rendimiento</span>
+    <span style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: var(--accent-orange);" data-lang="en">⚡ Performance</span>
   </div>
 </div>
 
 <!-- ═══════════════════ TOC ═══════════════════ -->
 <div class="toc container">
-  <h2>Contenido</h2>
+  <h2 data-lang="es">Contenido</h2>
+  <h2 data-lang="en">Contents</h2>
   <ol>
-    <li>Preparación desde Windows (antes de tocar nada)</li>
-    <li>Crear USB booteable de Fedora 43 KDE</li>
-    <li>Configurar BIOS / UEFI</li>
-    <li>Particionar el disco para dual boot</li>
-    <li>Instalar Fedora 43 KDE</li>
-    <li>Primer arranque y configuración base</li>
-    <li>Drivers NVIDIA + CUDA (rendimiento máximo)</li>
-    <li>Optimización del sistema — Velocidad extrema</li>
-    <li>Instalar tu stack de desarrollo</li>
-    <li>AI Stack: Ollama, Whisper, modelos locales</li>
-    <li>Configurar GRUB y flujo de dual boot</li>
-    <li>Productividad, dotfiles y troubleshooting</li>
+    <li data-lang="es">Preparación desde Windows (antes de tocar nada)</li>
+    <li data-lang="en">Preparation from Windows (before touching anything)</li>
+    <li data-lang="es">Crear USB booteable de Fedora 43 KDE</li>
+    <li data-lang="en">Create Fedora 43 KDE bootable USB</li>
+    <li data-lang="es">Configurar BIOS / UEFI</li>
+    <li data-lang="en">Configure BIOS / UEFI</li>
+    <li data-lang="es">Particionar el disco para dual boot</li>
+    <li data-lang="en">Partition the disk for dual boot</li>
+    <li data-lang="es">Instalar Fedora 43 KDE</li>
+    <li data-lang="en">Install Fedora 43 KDE</li>
+    <li data-lang="es">Primer arranque y configuración base</li>
+    <li data-lang="en">First boot and base configuration</li>
+    <li data-lang="es">Drivers NVIDIA + CUDA (rendimiento máximo)</li>
+    <li data-lang="en">NVIDIA Drivers + CUDA (maximum performance)</li>
+    <li data-lang="es">Optimización del sistema — Velocidad extrema</li>
+    <li data-lang="en">System optimization — Extreme speed</li>
+    <li data-lang="es">Instalar tu stack de desarrollo</li>
+    <li data-lang="en">Install your development stack</li>
+    <li data-lang="es">AI Stack: Ollama, Whisper, modelos locales</li>
+    <li data-lang="en">AI Stack: Ollama, Whisper, local models</li>
+    <li data-lang="es">Configurar GRUB y flujo de dual boot</li>
+    <li data-lang="en">Configure GRUB and dual boot flow</li>
+    <li data-lang="es">Productividad, dotfiles y troubleshooting</li>
+    <li data-lang="en">Productivity, dotfiles and troubleshooting</li>
   </ol>
 </div>
 
@@ -511,35 +576,43 @@
 <div class="section container">
   <div class="section-header">
     <div class="section-number">01</div>
-    <h2>Preparación desde Windows</h2>
+    <h2 data-lang="es">Preparación desde Windows</h2>
+    <h2 data-lang="en">Preparation from Windows</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">💾</span> Respalda TODO lo importante</h3>
-    <p>Antes de tocar particiones, respalda archivos críticos a un disco externo o la nube. Proyectos, configuraciones de VS Code/Cursor, SSH keys, y archivos personales.</p>
+    <h3><span class="icon">💾</span><span data-lang="es"> Respalda TODO lo importante</span><span data-lang="en"> Back Up EVERYTHING Important</span></h3>
+    <p data-lang="es">Antes de tocar particiones, respalda archivos críticos a un disco externo o la nube. Proyectos, configuraciones de VS Code/Cursor, SSH keys, y archivos personales.</p>
+    <p data-lang="en">Before touching partitions, back up critical files to an external drive or the cloud. Projects, VS Code/Cursor configurations, SSH keys, and personal files.</p>
     <div class="danger">
-      <strong>⚠ No te saltes esto</strong>
-      Un error en el particionado puede borrar datos. Respaldar es no negociable.
+      <strong data-lang="es">⚠ No te saltes esto</strong>
+      <strong data-lang="en">⚠ Don't skip this</strong>
+      <span data-lang="es">Un error en el particionado puede borrar datos. Respaldar es no negociable.</span>
+      <span data-lang="en">A partitioning error can erase data. Backing up is non-negotiable.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">📏</span> Libera espacio en tu disco (SSD/NVMe)</h3>
-    <p>Necesitas mínimo <strong>120GB</strong> libres para Fedora (recomendado 200GB para tener holgura con contenedores y repos). Desde Windows:</p>
+    <h3><span class="icon">📏</span><span data-lang="es"> Libera espacio en tu disco (SSD/NVMe)</span><span data-lang="en"> Free up disk space (SSD/NVMe)</span></h3>
+    <p data-lang="es">Necesitas mínimo <strong>120GB</strong> libres para Fedora (recomendado 200GB para tener holgura con contenedores y repos). Desde Windows:</p>
+    <p data-lang="en">You need at least <strong>120GB</strong> free for Fedora (recommended 200GB for breathing room with containers and repos). From Windows:</p>
     <pre><code># Abre Disk Management (Win + R → diskmgmt.msc)
 # Click derecho en tu partición C: → "Shrink Volume"
 # Ingresa el espacio a reducir en MB:
 #   200GB = 204800 MB
 # Deja el espacio como "Unallocated" — NO crear partición nueva</code></pre>
     <div class="warning">
-      <strong>Nota importante</strong>
-      Si Windows no te deja shrinkear suficiente, desactiva temporalmente la hibernación con <code>powercfg /h off</code> (como admin) y reduce los puntos de restauración de System Restore. <strong>NO ejecutes defrag en SSD/NVMe</strong> — es para discos mecánicos y solo desgasta tu unidad.
+      <strong data-lang="es">Nota importante</strong>
+      <strong data-lang="en">Important note</strong>
+      <span data-lang="es">Si Windows no te deja shrinkear suficiente, desactiva temporalmente la hibernación con <code>powercfg /h off</code> (como admin) y reduce los puntos de restauración de System Restore. <strong>NO ejecutes defrag en SSD/NVMe</strong> — es para discos mecánicos y solo desgasta tu unidad.</span>
+      <span data-lang="en">If Windows won't let you shrink enough, temporarily disable hibernation with <code>powercfg /h off</code> (as admin) and reduce System Restore points. <strong>DO NOT run defrag on SSD/NVMe</strong> — it's for mechanical drives and only wears out your unit.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">⚡</span> Desactiva Fast Startup</h3>
-    <p>Esto es <strong>crítico</strong>. Fast Startup bloquea particiones NTFS y causa corrupción cuando Linux intenta leerlas.</p>
+    <h3><span class="icon">⚡</span><span data-lang="es"> Desactiva Fast Startup</span><span data-lang="en"> Disable Fast Startup</span></h3>
+    <p data-lang="es">Esto es <strong>crítico</strong>. Fast Startup bloquea particiones NTFS y causa corrupción cuando Linux intenta leerlas.</p>
+    <p data-lang="en">This is <strong>critical</strong>. Fast Startup locks NTFS partitions and causes corruption when Linux tries to read them.</p>
     <pre><code># Panel de Control → Opciones de energía → 
 # "Elegir el comportamiento de los botones de inicio/apagado"
 # → "Cambiar la configuración actualmente no disponible"
@@ -550,13 +623,15 @@ powercfg /h off</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🔐</span> Verifica UEFI y apunta tu BitLocker key</h3>
-    <p>Tu PC con Windows 11 ya está en UEFI, pero confirma:</p>
+    <h3><span class="icon">🔐</span><span data-lang="es"> Verifica UEFI y apunta tu BitLocker key</span><span data-lang="en"> Verify UEFI and note your BitLocker key</span></h3>
+    <p data-lang="es">Tu PC con Windows 11 ya está en UEFI, pero confirma:</p>
+    <p data-lang="en">Your Windows 11 PC is already on UEFI, but confirm:</p>
     <pre><code># PowerShell o CMD:
 msinfo32
 # Busca "BIOS Mode" → debe decir "UEFI"
 # Busca "Secure Boot State" → anota si está On u Off</code></pre>
-    <p>Si tienes BitLocker activo, ve a <a href="https://account.microsoft.com/devices/recoverykey">account.microsoft.com/devices/recoverykey</a> y guarda la recovery key.</p>
+    <p data-lang="es">Si tienes BitLocker activo, ve a <a href="https://account.microsoft.com/devices/recoverykey">account.microsoft.com/devices/recoverykey</a> y guarda la recovery key.</p>
+    <p data-lang="en">If you have BitLocker active, go to <a href="https://account.microsoft.com/devices/recoverykey">account.microsoft.com/devices/recoverykey</a> and save the recovery key.</p>
   </div>
 </div>
 
@@ -564,21 +639,26 @@ msinfo32
 <div class="section container">
   <div class="section-header">
     <div class="section-number">02</div>
-    <h2>Crear USB Booteable de Fedora 43 KDE</h2>
+    <h2 data-lang="es">Crear USB Booteable de Fedora 43 KDE</h2>
+    <h2 data-lang="en">Create Fedora 43 KDE Bootable USB</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">📥</span> Descarga la ISO</h3>
-    <p>Ve a <a href="https://fedoraproject.org/spins/kde/">fedoraproject.org/spins/kde</a> y descarga <strong>Fedora 43 KDE Plasma Desktop</strong>. La ISO es de ~2.8GB.</p>
+    <h3><span class="icon">📥</span><span data-lang="es"> Descarga la ISO</span><span data-lang="en"> Download the ISO</span></h3>
+    <p data-lang="es">Ve a <a href="https://fedoraproject.org/spins/kde/">fedoraproject.org/spins/kde</a> y descarga <strong>Fedora 43 KDE Plasma Desktop</strong>. La ISO es de ~2.8GB.</p>
+    <p data-lang="en">Go to <a href="https://fedoraproject.org/spins/kde/">fedoraproject.org/spins/kde</a> and download <strong>Fedora 43 KDE Plasma Desktop</strong>. The ISO is ~2.8GB.</p>
     <div class="info">
-      <strong>¿Por qué KDE Spin y no Workstation?</strong>
-      Fedora Workstation trae GNOME por defecto (y en F43 es Wayland-only sin sesión X11). La KDE Spin te instala Plasma 6.6 desde el inicio, con mejor soporte NVIDIA + Wayland, tiling nativo, y será más familiar viniendo de Windows.
+      <strong data-lang="es">¿Por qué KDE Spin y no Workstation?</strong>
+      <strong data-lang="en">Why KDE Spin instead of Workstation?</strong>
+      <span data-lang="es">Fedora Workstation trae GNOME por defecto (y en F43 es Wayland-only sin sesión X11). La KDE Spin te instala Plasma 6.6 desde el inicio, con mejor soporte NVIDIA + Wayland, tiling nativo, y será más familiar viniendo de Windows.</span>
+      <span data-lang="en">Fedora Workstation comes with GNOME by default (and in F43 it's Wayland-only without X11 session). The KDE Spin installs Plasma 6.6 from the start, with better NVIDIA + Wayland support, native tiling, and will be more familiar coming from Windows.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🔧</span> Flashea la USB</h3>
-    <p>Necesitas una USB de 4GB+ (se borrará todo). Usa <strong>Rufus</strong> o <strong>Fedora Media Writer</strong>:</p>
+    <h3><span class="icon">🔧</span><span data-lang="es"> Flashea la USB</span><span data-lang="en"> Flash the USB</span></h3>
+    <p data-lang="es">Necesitas una USB de 4GB+ (se borrará todo). Usa <strong>Rufus</strong> o <strong>Fedora Media Writer</strong>:</p>
+    <p data-lang="en">You need a 4GB+ USB drive (everything will be erased). Use <strong>Rufus</strong> or <strong>Fedora Media Writer</strong>:</p>
     <pre><code># Opción A — Rufus:
 # 1. Descarga Rufus: rufus.ie
 # 2. Selecciona tu USB
@@ -597,17 +677,19 @@ msinfo32
 <div class="section container">
   <div class="section-header">
     <div class="section-number">03</div>
-    <h2>Configurar BIOS / UEFI</h2>
+    <h2 data-lang="es">Configurar BIOS / UEFI</h2>
+    <h2 data-lang="en">Configure BIOS / UEFI</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">⚙️</span> Entra al BIOS</h3>
-    <p>Reinicia y presiona la tecla de tu motherboard (<code>DEL</code>, <code>F2</code>, o <code>F12</code>). Ajusta:</p>
+    <h3><span class="icon">⚙️</span><span data-lang="es"> Entra al BIOS</span><span data-lang="en"> Enter BIOS</span></h3>
+    <p data-lang="es">Reinicia y presiona la tecla de tu motherboard (<code>DEL</code>, <code>F2</code>, o <code>F12</code>). Ajusta:</p>
+    <p data-lang="en">Restart and press your motherboard key (<code>DEL</code>, <code>F2</code>, or <code>F12</code>). Adjust:</p>
     <ul class="checklist">
-      <li><strong>Secure Boot → Disabled</strong> — Simplifica enormemente la instalación de drivers NVIDIA propietarios. Fedora 43 soporta Secure Boot con MOK, pero para un primer setup es más limpio desactivarlo.</li>
-      <li><strong>Boot Mode → UEFI</strong> (no Legacy/CSM).</li>
-      <li><strong>Boot Order</strong> — Pon tu USB primero temporalmente, o usa el Boot Menu (F12) al reiniciar.</li>
-      <li><strong>Fast Boot en BIOS → Disabled</strong> — A nivel de firmware, diferente al Fast Startup de Windows.</li>
+      <li><span data-lang="es"><strong>Secure Boot → Disabled</strong> — Simplifica enormemente la instalación de drivers NVIDIA propietarios. Fedora 43 soporta Secure Boot con MOK, pero para un primer setup es más limpio desactivarlo.</span><span data-lang="en"><strong>Secure Boot → Disabled</strong> — Greatly simplifies the installation of proprietary NVIDIA drivers. Fedora 43 supports Secure Boot with MOK, but for a first setup it's cleaner to disable it.</span></li>
+      <li><span data-lang="es"><strong>Boot Mode → UEFI</strong> (no Legacy/CSM).</span><span data-lang="en"><strong>Boot Mode → UEFI</strong> (not Legacy/CSM).</span></li>
+      <li><span data-lang="es"><strong>Boot Order</strong> — Pon tu USB primero temporalmente, o usa el Boot Menu (F12) al reiniciar.</span><span data-lang="en"><strong>Boot Order</strong> — Put your USB first temporarily, or use the Boot Menu (F12) when restarting.</span></li>
+      <li><span data-lang="es"><strong>Fast Boot en BIOS → Disabled</strong> — A nivel de firmware, diferente al Fast Startup de Windows.</span><span data-lang="en"><strong>Fast Boot in BIOS → Disabled</strong> — At firmware level, different from Windows Fast Startup.</span></li>
     </ul>
   </div>
 </div>
@@ -616,15 +698,18 @@ msinfo32
 <div class="section container">
   <div class="section-header">
     <div class="section-number">04</div>
-    <h2>Esquema de Particiones</h2>
+    <h2 data-lang="es">Esquema de Particiones</h2>
+    <h2 data-lang="en">Partition Scheme</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">💿</span> Layout recomendado para tu disco</h3>
-    <p>Asumiendo ~200GB de espacio libre para Fedora, esta es la distribución óptima:</p>
+    <h3><span class="icon">💿</span><span data-lang="es"> Layout recomendado para tu disco</span><span data-lang="en"> Recommended disk layout</span></h3>
+    <p data-lang="es">Asumiendo ~200GB de espacio libre para Fedora, esta es la distribución óptima:</p>
+    <p data-lang="en">Assuming ~200GB of free space for Fedora, this is the optimal distribution:</p>
 
     <div class="partition-diagram">
-      <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 8px;">Disco completo (ejemplo 1TB NVMe)</div>
+      <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 8px;" data-lang="es">Disco completo (ejemplo 1TB NVMe)</div>
+      <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 8px;" data-lang="en">Full disk (example 1TB NVMe)</div>
       <div class="partition-bar">
         <div class="seg efi">EFI</div>
         <div class="seg windows">Windows (NTFS)</div>
@@ -633,33 +718,39 @@ msinfo32
         <div class="seg home">/home</div>
       </div>
       <div class="partition-legend">
-        <span><span class="dot" style="background: var(--accent-purple)"></span> EFI — ya existe (~500MB)</span>
-        <span><span class="dot" style="background: var(--accent-blue)"></span> Windows — tu partición actual</span>
-        <span><span class="dot" style="background: var(--accent-green)"></span> / (root) — 120GB btrfs</span>
-        <span><span class="dot" style="background: var(--accent-orange)"></span> swap — 8GB (zram complementa)</span>
-        <span><span class="dot" style="background: var(--accent-cyan)"></span> /home — resto (~72GB) btrfs</span>
+        <span><span class="dot" style="background: var(--accent-purple)"></span><span data-lang="es"> EFI — ya existe (~500MB)</span><span data-lang="en"> EFI — already exists (~500MB)</span></span>
+        <span><span class="dot" style="background: var(--accent-blue)"></span><span data-lang="es"> Windows — tu partición actual</span><span data-lang="en"> Windows — your current partition</span></span>
+        <span><span class="dot" style="background: var(--accent-green)"></span><span data-lang="es"> / (root) — 120GB btrfs</span><span data-lang="en"> / (root) — 120GB btrfs</span></span>
+        <span><span class="dot" style="background: var(--accent-orange)"></span><span data-lang="es"> swap — 8GB (zram complementa)</span><span data-lang="en"> swap — 8GB (zram complements)</span></span>
+        <span><span class="dot" style="background: var(--accent-cyan)"></span><span data-lang="es"> /home — resto (~72GB) btrfs</span><span data-lang="en"> /home — remainder (~72GB) btrfs</span></span>
       </div>
     </div>
 
     <div class="comparison">
       <div class="col recommended">
-        <h4>✦ Opción A: Automático (Recomendado)</h4>
-        <p style="font-size: 14px;">Deja que el instalador de Fedora (Anaconda) use el espacio libre automáticamente. Selecciona "Custom" solo para verificar que no toque tu partición de Windows. Fedora creará btrfs + subvolumes automáticamente.</p>
+        <h4><span data-lang="es">✦ Opción A: Automático (Recomendado)</span><span data-lang="en">✦ Option A: Automatic (Recommended)</span></h4>
+        <p style="font-size: 14px;" data-lang="es">Deja que el instalador de Fedora (Anaconda) use el espacio libre automáticamente. Selecciona "Custom" solo para verificar que no toque tu partición de Windows. Fedora creará btrfs + subvolumes automáticamente.</p>
+        <p style="font-size: 14px;" data-lang="en">Let the Fedora installer (Anaconda) use the free space automatically. Select "Custom" only to verify it doesn't touch your Windows partition. Fedora will create btrfs + subvolumes automatically.</p>
       </div>
       <div class="col alternative">
-        <h4>✦ Opción B: Manual</h4>
-        <p style="font-size: 14px;">Si quieres control total, crea manualmente: <code>/</code> 120GB btrfs, <code>swap</code> 8GB, <code>/home</code> resto btrfs. NO crees EFI nueva — usa la existente de Windows con mount point <code>/boot/efi</code> y <strong>NO la formatees</strong>.</p>
+        <h4><span data-lang="es">✦ Opción B: Manual</span><span data-lang="en">✦ Option B: Manual</span></h4>
+        <p style="font-size: 14px;" data-lang="es">Si quieres control total, crea manualmente: <code>/</code> 120GB btrfs, <code>swap</code> 8GB, <code>/home</code> resto btrfs. NO crees EFI nueva — usa la existente de Windows con mount point <code>/boot/efi</code> y <strong>NO la formatees</strong>.</p>
+        <p style="font-size: 14px;" data-lang="en">If you want total control, create manually: <code>/</code> 120GB btrfs, <code>swap</code> 8GB, <code>/home</code> remainder btrfs. DO NOT create a new EFI — use the existing Windows one with mount point <code>/boot/efi</code> and <strong>DO NOT format it</strong>.</p>
       </div>
     </div>
 
     <div class="tip">
-      <strong>¿Por qué btrfs?</strong>
-      Fedora usa btrfs por defecto: snapshots instantáneos (rollback si algo rompe), compresión transparente zstd (ahorra espacio en repos y logs), y es el filesystem más moderno para desarrollo. Perfecto con Docker y tu stack.
+      <strong data-lang="es">¿Por qué btrfs?</strong>
+      <strong data-lang="en">Why btrfs?</strong>
+      <span data-lang="es">Fedora usa btrfs por defecto: snapshots instantáneos (rollback si algo rompe), compresión transparente zstd (ahorra espacio en repos y logs), y es el filesystem más moderno para desarrollo. Perfecto con Docker y tu stack.</span>
+      <span data-lang="en">Fedora uses btrfs by default: instant snapshots (rollback if something breaks), transparent zstd compression (saves space on repos and logs), and it's the most modern filesystem for development. Perfect with Docker and your stack.</span>
     </div>
 
     <div class="tip">
-      <strong>¿Por qué /home separado?</strong>
-      Si reinstalas Fedora o cambias de distro, tu <code>/home</code> (proyectos, dotfiles, configs) permanece intacto. Solo formateas <code>/</code> y listo.
+      <strong data-lang="es">¿Por qué /home separado?</strong>
+      <strong data-lang="en">Why separate /home?</strong>
+      <span data-lang="es">Si reinstalas Fedora o cambias de distro, tu <code>/home</code> (proyectos, dotfiles, configs) permanece intacto. Solo formateas <code>/</code> y listo.</span>
+      <span data-lang="en">If you reinstall Fedora or switch distros, your <code>/home</code> (projects, dotfiles, configs) remains intact. Just format <code>/</code> and you're done.</span>
     </div>
   </div>
 </div>
@@ -668,53 +759,63 @@ msinfo32
 <div class="section container">
   <div class="section-header">
     <div class="section-number">05</div>
-    <h2>Instalar Fedora 43 KDE</h2>
+    <h2 data-lang="es">Instalar Fedora 43 KDE</h2>
+    <h2 data-lang="en">Install Fedora 43 KDE</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🚀</span> Bootea desde la USB</h3>
-    <p>Reinicia con la USB conectada. En el menú de GRUB selecciona <strong>"Start Fedora-KDE-Live"</strong>. Se cargará el entorno live de KDE Plasma 6.6.</p>
+    <h3><span class="icon">🚀</span><span data-lang="es"> Bootea desde la USB</span><span data-lang="en"> Boot from USB</span></h3>
+    <p data-lang="es">Reinicia con la USB conectada. En el menú de GRUB selecciona <strong>"Start Fedora-KDE-Live"</strong>. Se cargará el entorno live de KDE Plasma 6.6.</p>
+    <p data-lang="en">Restart with the USB connected. In the GRUB menu select <strong>"Start Fedora-KDE-Live"</strong>. The KDE Plasma 6.6 live environment will load.</p>
     <div class="info">
-      <strong>Nota sobre la gráfica</strong>
-      En el live USB probablemente arranque con los drivers open-source <code>nouveau</code>. La resolución puede verse rara o tener glitches — es normal. Los drivers NVIDIA propietarios los instalamos después.
+      <strong data-lang="es">Nota sobre la gráfica</strong>
+      <strong data-lang="en">Note about graphics</strong>
+      <span data-lang="es">En el live USB probablemente arranque con los drivers open-source <code>nouveau</code>. La resolución puede verse rara o tener glitches — es normal. Los drivers NVIDIA propietarios los instalamos después.</span>
+      <span data-lang="en">In the live USB it will likely boot with the open-source <code>nouveau</code> drivers. The resolution may look weird or have glitches — this is normal. We install the proprietary NVIDIA drivers afterwards.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">📋</span> Ejecuta el instalador (Anaconda)</h3>
-    <p>Haz click en "Install to Hard Drive" en el escritorio. Sigue estos pasos:</p>
+    <h3><span class="icon">📋</span><span data-lang="es"> Ejecuta el instalador (Anaconda)</span><span data-lang="en"> Run the installer (Anaconda)</span></h3>
+    <p data-lang="es">Haz click en "Install to Hard Drive" en el escritorio. Sigue estos pasos:</p>
+    <p data-lang="en">Click "Install to Hard Drive" on the desktop. Follow these steps:</p>
     <ul class="checklist">
-      <li><strong>Idioma</strong> — Español (México) o tu preferencia.</li>
-      <li><strong>Teclado</strong> — Latinoamericano o US según tu teclado.</li>
-      <li><strong>Zona horaria</strong> — América/México_City (CST).</li>
-      <li><strong>Destino de instalación</strong> — Selecciona tu disco NVMe/SSD. Elige <strong>"Custom"</strong> para asegurar que no toque Windows.</li>
+      <li><span data-lang="es"><strong>Idioma</strong> — Español (México) o tu preferencia.</span><span data-lang="en"><strong>Language</strong> — Spanish (Mexico) or your preference.</span></li>
+      <li><span data-lang="es"><strong>Teclado</strong> — Latinoamericano o US según tu teclado.</span><span data-lang="en"><strong>Keyboard</strong> — Latin American or US depending on your keyboard.</span></li>
+      <li><span data-lang="es"><strong>Zona horaria</strong> — América/México_City (CST).</span><span data-lang="en"><strong>Timezone</strong> — America/Mexico_City (CST).</span></li>
+      <li><span data-lang="es"><strong>Destino de instalación</strong> — Selecciona tu disco NVMe/SSD. Elige <strong>"Custom"</strong> para asegurar que no toque Windows.</span><span data-lang="en"><strong>Installation Destination</strong> — Select your NVMe/SSD disk. Choose <strong>"Custom"</strong> to ensure it doesn't touch Windows.</span></li>
     </ul>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🔨</span> Configuración de particiones en Anaconda</h3>
-    <p>En la pantalla de particionado manual:</p>
+    <h3><span class="icon">🔨</span><span data-lang="es"> Configuración de particiones en Anaconda</span><span data-lang="en"> Partition configuration in Anaconda</span></h3>
+    <p data-lang="es">En la pantalla de particionado manual:</p>
+    <p data-lang="en">In the manual partitioning screen:</p>
     <ul class="checklist">
-      <li>Verás la partición EFI existente (~500MB, FAT32) y la partición NTFS de Windows. <strong>NO toques ninguna de estas.</strong></li>
-      <li>Selecciona el <strong>espacio libre</strong> ("free space") que creaste en el paso 1.</li>
-      <li>Crea las particiones:
+      <li><span data-lang="es">Verás la partición EFI existente (~500MB, FAT32) y la partición NTFS de Windows. <strong>NO toques ninguna de estas.</strong></span><span data-lang="en">You will see the existing EFI partition (~500MB, FAT32) and the Windows NTFS partition. <strong>DO NOT touch any of these.</strong></span></li>
+      <li><span data-lang="es">Selecciona el <strong>espacio libre</strong> ("free space") que creaste en el paso 1.</span><span data-lang="en">Select the <strong>free space</strong> ("free space") you created in step 1.</span></li>
+      <li><span data-lang="es">Crea las particiones:</span><span data-lang="en">Create the partitions:</span>
         <br><br>
         <code>/</code> — 120GB, filesystem <strong>btrfs</strong><br>
         <code>swap</code> — 8GB (8192MB)<br>
-        <code>/home</code> — resto del espacio libre, filesystem <strong>btrfs</strong>
+        <code>/home</code> — <span data-lang="es">resto del espacio libre</span><span data-lang="en">remainder of free space</span>, filesystem <strong>btrfs</strong>
       </li>
-      <li>Para el mount point del <strong>EFI</strong>: selecciona la partición EFI existente y asígnale <code>/boot/efi</code>. <strong>NO la formatees</strong> — solo asigna el mount point.</li>
+      <li><span data-lang="es">Para el mount point del <strong>EFI</strong>: selecciona la partición EFI existente y asígnale <code>/boot/efi</code>. <strong>NO la formatees</strong> — solo asigna el mount point.</span><span data-lang="en">For the <strong>EFI</strong> mount point: select the existing EFI partition and assign it <code>/boot/efi</code>. <strong>DO NOT format it</strong> — just assign the mount point.</span></li>
     </ul>
     <div class="danger">
-      <strong>⚠ Verificación final antes de instalar</strong>
-      Revisa que las particiones de Windows digan "preserve" o "no change" y que SOLO se creen/formateen las particiones nuevas en el espacio libre. Si ves "format" en una partición de Windows, PARA y revisa.
+      <strong data-lang="es">⚠ Verificación final antes de instalar</strong>
+      <strong data-lang="en">⚠ Final verification before installing</strong>
+      <span data-lang="es">Revisa que las particiones de Windows digan "preserve" o "no change" y que SOLO se creen/formateen las particiones nuevas en el espacio libre. Si ves "format" en una partición de Windows, PARA y revisa.</span>
+      <span data-lang="en">Verify that Windows partitions say "preserve" or "no change" and that ONLY the new partitions in the free space are created/formatted. If you see "format" on a Windows partition, STOP and review.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">👤</span> Crea tu usuario</h3>
-    <p>Configura tu nombre de usuario y contraseña. Marca la opción de hacerte administrador (acceso a <code>sudo</code>). Fedora no usa root directo — todo va por sudo.</p>
-    <p>Click en <strong>"Begin Installation"</strong> y espera ~10-15 minutos. Cuando termine, reinicia y <strong>remueve la USB</strong>.</p>
+    <h3><span class="icon">👤</span><span data-lang="es"> Crea tu usuario</span><span data-lang="en"> Create your user</span></h3>
+    <p data-lang="es">Configura tu nombre de usuario y contraseña. Marca la opción de hacerte administrador (acceso a <code>sudo</code>). Fedora no usa root directo — todo va por sudo.</p>
+    <p data-lang="en">Set up your username and password. Check the option to make yourself administrator (access to <code>sudo</code>). Fedora doesn't use root directly — everything goes through sudo.</p>
+    <p data-lang="es">Click en <strong>"Begin Installation"</strong> y espera ~10-15 minutos. Cuando termine, reinicia y <strong>remueve la USB</strong>.</p>
+    <p data-lang="en">Click <strong>"Begin Installation"</strong> and wait ~10-15 minutes. When done, restart and <strong>remove the USB</strong>.</p>
   </div>
 </div>
 
@@ -722,12 +823,14 @@ msinfo32
 <div class="section container">
   <div class="section-header">
     <div class="section-number">06</div>
-    <h2>Primer arranque y configuración base</h2>
+    <h2 data-lang="es">Primer arranque y configuración base</h2>
+    <h2 data-lang="en">First boot and base configuration</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🖥️</span> Primer login en Fedora 43</h3>
-    <p>GRUB debería aparecer mostrando Fedora y Windows. Selecciona Fedora. Abre una terminal (<code>Ctrl + Alt + T</code> o Konsole) y actualiza:</p>
+    <h3><span class="icon">🖥️</span><span data-lang="es"> Primer login en Fedora 43</span><span data-lang="en"> First login on Fedora 43</span></h3>
+    <p data-lang="es">GRUB debería aparecer mostrando Fedora y Windows. Selecciona Fedora. Abre una terminal (<code>Ctrl + Alt + T</code> o Konsole) y actualiza:</p>
+    <p data-lang="en">GRUB should appear showing Fedora and Windows. Select Fedora. Open a terminal (<code>Ctrl + Alt + T</code> or Konsole) and update:</p>
     <pre><code># Fedora 43 usa DNF5 (más rápido que el dnf anterior)
 sudo dnf upgrade --refresh -y
 
@@ -736,8 +839,9 @@ sudo reboot</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">📦</span> Habilita RPM Fusion (repos extra)</h3>
-    <p>RPM Fusion tiene los paquetes que Fedora no incluye por defecto (drivers NVIDIA, codecs, etc.):</p>
+    <h3><span class="icon">📦</span><span data-lang="es"> Habilita RPM Fusion (repos extra)</span><span data-lang="en"> Enable RPM Fusion (extra repos)</span></h3>
+    <p data-lang="es">RPM Fusion tiene los paquetes que Fedora no incluye por defecto (drivers NVIDIA, codecs, etc.):</p>
+    <p data-lang="en">RPM Fusion has packages that Fedora doesn't include by default (NVIDIA drivers, codecs, etc.):</p>
     <pre><code># Instala RPM Fusion Free y Nonfree
 sudo dnf install   https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm   https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
@@ -746,8 +850,9 @@ sudo dnf upgrade --refresh -y</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🎬</span> Codecs multimedia</h3>
-    <p>Para videos, música y contenido web sin fricción:</p>
+    <h3><span class="icon">🎬</span><span data-lang="es"> Codecs multimedia</span><span data-lang="en"> Multimedia codecs</span></h3>
+    <p data-lang="es">Para videos, música y contenido web sin fricción:</p>
+    <p data-lang="en">For videos, music and web content without friction:</p>
     <pre><code># Codecs multimedia completos
 sudo dnf swap ffmpeg-free ffmpeg --allowerasing
 sudo dnf install gstreamer1-plugins-{bad-\*,good-\*,base}   gstreamer1-plugin-openh264 gstreamer1-libav   lame\* --exclude=lame-devel --exclude=gstreamer1-plugins-bad-free-devel
@@ -761,12 +866,14 @@ sudo dnf install libva-nvidia-driver</code></pre>
 <div class="section container">
   <div class="section-header">
     <div class="section-number">07</div>
-    <h2>Drivers NVIDIA + CUDA (rendimiento máximo)</h2>
+    <h2 data-lang="es">Drivers NVIDIA + CUDA (rendimiento máximo)</h2>
+    <h2 data-lang="en">NVIDIA Drivers + CUDA (maximum performance)</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🟢</span> Instala los drivers propietarios de NVIDIA</h3>
-    <p>Este es el paso más importante para tu RTX 4060. Con RPM Fusion habilitado:</p>
+    <h3><span class="icon">🟢</span><span data-lang="es"> Instala los drivers propietarios de NVIDIA</span><span data-lang="en"> Install proprietary NVIDIA drivers</span></h3>
+    <p data-lang="es">Este es el paso más importante para tu RTX 4060. Con RPM Fusion habilitado:</p>
+    <p data-lang="en">This is the most important step for your RTX 4060. With RPM Fusion enabled:</p>
     <pre><code># Driver NVIDIA base
 sudo dnf install akmod-nvidia
 
@@ -790,14 +897,16 @@ sudo dracut --force
 # Reinicia
 sudo reboot</code></pre>
     <div class="danger">
-      <strong>⚠ NO reinicies antes de que akmods termine</strong>
-      Si reinicias antes de que el módulo se compile, arrancarás sin driver gráfico. Después del <code>dnf install</code>, espera 5 minutos y verifica con <code>modinfo -F version nvidia</code>.
+      <strong data-lang="es">⚠ NO reinicies antes de que akmods termine</strong>
+      <strong data-lang="en">⚠ Do NOT reboot before akmods finishes</strong>
+      <span data-lang="es">Si reinicias antes de que el módulo se compile, arrancarás sin driver gráfico. Después del <code>dnf install</code>, espera 5 minutos y verifica con <code>modinfo -F version nvidia</code>.</span>
+      <span data-lang="en">If you reboot before the module compiles, you'll boot without a graphics driver. After <code>dnf install</code>, wait 5 minutes and verify with <code>modinfo -F version nvidia</code>.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">✅</span> Verifica la instalación</h3>
-    <p>Después de reiniciar:</p>
+    <h3><span class="icon">✅</span><span data-lang="es"> Verifica la instalación</span><span data-lang="en"> Verify the installation</span></h3>
+    <p data-lang="es">Después de reiniciar:</p><p data-lang="en">After restarting:</p>
     <pre><code># Verifica que el driver cargó
 nvidia-smi
 # Deberías ver tu RTX 4060, driver version, CUDA version
@@ -811,8 +920,8 @@ lsmod | grep nouveau</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🧪</span> CUDA Toolkit para desarrollo</h3>
-    <p>El <code>xorg-x11-drv-nvidia-cuda</code> incluye CUDA runtime, pero para compilar con CUDA necesitas el toolkit. <strong>Nota:</strong> NVIDIA no publica repositorio CUDA oficial para Fedora 43. Usa estos métodos:</p>
+    <h3><span class="icon">🧪</span><span data-lang="es"> CUDA Toolkit para desarrollo</span><span data-lang="en"> CUDA Toolkit for development</span></h3>
+    <p data-lang="es">El <code>xorg-x11-drv-nvidia-cuda</code> incluye CUDA runtime, pero para compilar con CUDA necesitas el toolkit. <strong>Nota:</strong> NVIDIA no publica repositorio CUDA oficial para Fedora 43. Usa estos métodos:</p><p data-lang="en">The <code>xorg-x11-drv-nvidia-cuda</code> includes CUDA runtime, but to compile with CUDA you need the toolkit. <strong>Note:</strong> NVIDIA does not publish an official CUDA repository for Fedora 43. Use these methods:</p>
     <pre><code># Opción A: Instalar vía pip/uv (recomendado para tu workflow)
 # PyTorch, JAX, etc. traen sus propias dependencias CUDA.
 # Solo necesitas el driver + runtime que ya instalaste.
@@ -828,14 +937,14 @@ echo 'export PATH=/usr/local/cuda/bin:$PATH' >> ~/.bashrc
 echo 'export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
 source ~/.bashrc</code></pre>
     <div class="tip">
-      <strong>Para tu stack de IA ligero</strong>
-      Ollama y Whisper usan CUDA runtime, no necesitan nvcc. Con <code>akmod-nvidia + xorg-x11-drv-nvidia-cuda</code> ya tienes todo lo necesario. No instales <code>cuda-devel</code> ni <code>cudnn</code> desde RPM Fusion — no existen para F43 y pueden romper dependencias.
+      <strong data-lang="es">Para tu stack de IA ligero</strong><strong data-lang="en">For your lightweight AI stack</strong>
+      <span data-lang="es">Ollama y Whisper usan CUDA runtime, no necesitan nvcc. Con <code>akmod-nvidia + xorg-x11-drv-nvidia-cuda</code> ya tienes todo lo necesario. No instales <code>cuda-devel</code> ni <code>cudnn</code> desde RPM Fusion — no existen para F43 y pueden romper dependencias.</span><span data-lang="en">Ollama and Whisper use CUDA runtime, they don't need nvcc. With <code>akmod-nvidia + xorg-x11-drv-nvidia-cuda</code> you already have everything you need. Don't install <code>cuda-devel</code> or <code>cudnn</code> from RPM Fusion — they don't exist for F43 and can break dependencies.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🚀</span> Optimización NVIDIA para Wayland</h3>
-    <p>KDE Plasma 6.6 en Fedora 43 usa Wayland por defecto. Activa KMS y parámetros de rendimiento:</p>
+    <h3><span class="icon">🚀</span><span data-lang="es"> Optimización NVIDIA para Wayland</span><span data-lang="en"> NVIDIA optimization for Wayland</span></h3>
+    <p data-lang="es">KDE Plasma 6.6 en Fedora 43 usa Wayland por defecto. Activa KMS y parámetros de rendimiento:</p><p data-lang="en">KDE Plasma 6.6 on Fedora 43 uses Wayland by default. Enable KMS and performance parameters:</p>
     <pre><code># Activa kernel mode setting (obligatorio para Wayland + NVIDIA)
 sudo grubby --update-kernel=ALL --args='nvidia-drm.modeset=1'
 
@@ -852,12 +961,12 @@ sudo reboot</code></pre>
 <div class="section container">
   <div class="section-header">
     <div class="section-number">08</div>
-    <h2>Optimización del sistema — Velocidad extrema</h2>
+    <h2 data-lang="es">Optimización del sistema — Velocidad extrema</h2><h2 data-lang="en">System optimization — Extreme speed</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">⚡</span> zram ya está activo (no toques)</h3>
-    <p>Fedora 43 configura <strong>zram</strong> por defecto: swap comprimido en RAM que es más rápido que swap en disco y no desgasta tu NVMe. No necesitas crear swap file adicional a menos que quieras hibernar.</p>
+    <h3><span class="icon">⚡</span><span data-lang="es"> zram ya está activo (no toques)</span><span data-lang="en"> zram is already active (don't touch)</span></h3>
+    <p data-lang="es">Fedora 43 configura <strong>zram</strong> por defecto: swap comprimido en RAM que es más rápido que swap en disco y no desgasta tu NVMe. No necesitas crear swap file adicional a menos que quieras hibernar.</p><p data-lang="en">Fedora 43 configures <strong>zram</strong> by default: compressed swap in RAM that is faster than disk swap and doesn't wear out your NVMe. You don't need to create an additional swap file unless you want to hibernate.</p>
     <pre><code># Verifica que zram está activo
 swapon --show
 # Debe mostrar /dev/zram0
@@ -868,8 +977,8 @@ swapon --show
   </div>
 
   <div class="step">
-    <h3><span class="icon">🗜️</span> Compresión btrfs y mantenimiento</h3>
-    <p>btrfs ya usa compresión zstd por defecto en Fedora 43, pero verifica y optimiza:</p>
+    <h3><span class="icon">🗜️</span><span data-lang="es"> Compresión btrfs y mantenimiento</span><span data-lang="en"> btrfs compression and maintenance</span></h3>
+    <p data-lang="es">btrfs ya usa compresión zstd por defecto en Fedora 43, pero verifica y optimiza:</p><p data-lang="en">btrfs already uses zstd compression by default in Fedora 43, but verify and optimize:</p>
     <pre><code># Verifica que la compresión está activa
 sudo btrfs property get / compress
 # Debe decir: compress=zstd:1
@@ -886,14 +995,14 @@ sudo btrfs balance start -dusage=50 /home
 sudo btrfs scrub start /
 sudo btrfs scrub status /</code></pre>
     <div class="tip">
-      <strong>Rendimiento de btrfs</strong>
-      La compresión zstd es transparente y casi gratuita en CPUs modernas. Ahorra ~20-30% de espacio en repos de código y logs, y mejora la lectura por menor I/O.
+      <strong data-lang="es">Rendimiento de btrfs</strong><strong data-lang="en">btrfs performance</strong>
+      <span data-lang="es">La compresión zstd es transparente y casi gratuita en CPUs modernas. Ahorra ~20-30% de espacio en repos de código y logs, y mejora la lectura por menor I/O.</span><span data-lang="en">zstd compression is transparent and almost free on modern CPUs. Saves ~20-30% space on code repos and logs, and improves reading through lower I/O.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🐧</span> Kernel tweaks para latencia baja</h3>
-    <p>Para un sistema de desarrollo súper responsivo:</p>
+    <h3><span class="icon">🐧</span><span data-lang="es"> Kernel tweaks para latencia baja</span><span data-lang="en"> Kernel tweaks for low latency</span></h3>
+    <p data-lang="es">Para un sistema de desarrollo súper responsivo:</p><p data-lang="en">For a super responsive development system:</p>
     <pre><code># Editor de parámetros del kernel
 sudo nano /etc/sysctl.d/99-performance.conf
 
@@ -916,12 +1025,12 @@ cat /sys/block/nvme0n1/queue/scheduler
   </div>
 
   <div class="step">
-    <h3><span class="icon">🎨</span> KDE Plasma — Ajustes de rendimiento</h3>
+    <h3><span class="icon">🎨</span><span data-lang="es"> KDE Plasma — Ajustes de rendimiento</span><span data-lang="en"> KDE Plasma — Performance tweaks</span></h3>
     <ul class="checklist">
-      <li><strong>Compositor:</strong> Settings → Display → Compositor → Backend: OpenGL 3.1, VSync: Automatic. Con NVIDIA propietario esto es fluido.</li>
-      <li><strong>Tiling nativo:</strong> Settings → Window Management → Window Tiling → Enable. Plasma 6.6 tiene tiling nativo excepcional.</li>
-      <li><strong>Desactiva efectos pesados:</strong> Settings → Workspace Behavior → Desktop Effects → desactiva "Blur" si quieres máxima velocidad (aunque la 4060 lo maneja bien).</li>
-      <li><strong>Wayland vs X11:</strong> Plasma 6.6 con NVIDIA en Wayland funciona excelente en Fedora 43. Si tienes glitches raros, cambia a X11 desde la pantalla de login (esquina inferior izquierda).</li>
+      <li><span data-lang="es"><strong>Compositor:</strong> Settings → Display → Compositor → Backend: OpenGL 3.1, VSync: Automatic. Con NVIDIA propietario esto es fluido.</span><span data-lang="en"><strong>Compositor:</strong> Settings → Display → Compositor → Backend: OpenGL 3.1, VSync: Automatic. With proprietary NVIDIA this is smooth.</span></li>
+      <li><span data-lang="es"><strong>Tiling nativo:</strong> Settings → Window Management → Window Tiling → Enable. Plasma 6.6 tiene tiling nativo excepcional.</span><span data-lang="en"><strong>Native tiling:</strong> Settings → Window Management → Window Tiling → Enable. Plasma 6.6 has exceptional native tiling.</span></li>
+      <li><span data-lang="es"><strong>Desactiva efectos pesados:</strong> Settings → Workspace Behavior → Desktop Effects → desactiva "Blur" si quieres máxima velocidad (aunque la 4060 lo maneja bien).</span><span data-lang="en"><strong>Disable heavy effects:</strong> Settings → Workspace Behavior → Desktop Effects → disable "Blur" if you want maximum speed (although the 4060 handles it well).</span></li>
+      <li><span data-lang="es"><strong>Wayland vs X11:</strong> Plasma 6.6 con NVIDIA en Wayland funciona excelente en Fedora 43. Si tienes glitches raros, cambia a X11 desde la pantalla de login (esquina inferior izquierda).</span><span data-lang="en"><strong>Wayland vs X11:</strong> Plasma 6.6 with NVIDIA on Wayland works excellently on Fedora 43. If you have weird glitches, switch to X11 from the login screen (bottom left corner).</span></li>
     </ul>
   </div>
 </div>
@@ -930,11 +1039,11 @@ cat /sys/block/nvme0n1/queue/scheduler
 <div class="section container">
   <div class="section-header">
     <div class="section-number">09</div>
-    <h2>Instalar tu stack de desarrollo</h2>
+    <h2 data-lang="es">Instalar tu stack de desarrollo</h2><h2 data-lang="en">Install your development stack</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🐍</span> Python + uv (el package manager moderno)</h3>
+    <h3><span class="icon">🐍</span><span data-lang="es"> Python + uv (el package manager moderno)</span><span data-lang="en"> Python + uv (the modern package manager)</span></h3>
     <pre><code># Python ya viene en Fedora 43
 python3 --version
 
@@ -952,7 +1061,7 @@ source ~/.bashrc
   </div>
 
   <div class="step">
-    <h3><span class="icon">📦</span> Node.js, pnpm, Deno</h3>
+    <h3><span class="icon">📦</span><span data-lang="es"> Node.js, pnpm, Deno</span><span data-lang="en"> Node.js, pnpm, Deno</span></h3>
     <pre><code># fnm (Fast Node Manager) — más rápido que nvm
 curl -fsSL https://fnm.vercel.app/install | bash
 source ~/.bashrc
@@ -973,7 +1082,7 @@ deno --version</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🐹</span> Go</h3>
+    <h3><span class="icon">🐹</span><span data-lang="es"> Go</span><span data-lang="en"> Go</span></h3>
     <pre><code># Go desde repos de Fedora (actualizado en F43)
 sudo dnf install golang
 go version
@@ -983,7 +1092,7 @@ echo 'export PATH=$PATH:$(go env GOPATH)/bin' >> ~/.bashrc</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🐳</span> Docker (con DNF5)</h3>
+    <h3><span class="icon">🐳</span><span data-lang="es"> Docker (con DNF5)</span><span data-lang="en"> Docker (with DNF5)</span></h3>
     <pre><code># Fedora 43 usa DNF5. Elimina versiones viejas si existen:
 sudo dnf remove docker docker-client docker-latest docker-engine
 
@@ -1015,7 +1124,7 @@ docker run --rm --gpus all nvidia/cuda:12.6.0-base-ubuntu22.04 nvidia-smi</code>
   </div>
 
   <div class="step">
-    <h3><span class="icon">✏️</span> Editores y herramientas dev esenciales</h3>
+    <h3><span class="icon">✏️</span><span data-lang="es"> Editores y herramientas dev esenciales</span><span data-lang="en"> Editors and essential dev tools</span></h3>
     <pre><code># Git (configúralo)
 git config --global user.name "TuNombre"
 git config --global user.email "tu-email@example.com"
@@ -1049,8 +1158,8 @@ echo 'eval "$(fzf --bash)"' >> ~/.bashrc
 
 source ~/.bashrc</code></pre>
     <div class="tip">
-      <strong>Tu nueva terminal experience</strong>
-      <code>bat</code> = cat con syntax highlighting, <code>eza</code> = ls con iconos y git, <code>fd</code> = find instantáneo, <code>ripgrep</code> = grep 10x más rápido, <code>zoxide</code> = cd que aprende, <code>btop</code> = monitor de recursos visual, <code>fzf</code> = búsqueda fuzzy en todo.
+      <strong data-lang="es">Tu nueva terminal experience</strong><strong data-lang="en">Your new terminal experience</strong>
+      <span data-lang="es"><code>bat</code> = cat con syntax highlighting, <code>eza</code> = ls con iconos y git, <code>fd</code> = find instantáneo, <code>ripgrep</code> = grep 10x más rápido, <code>zoxide</code> = cd que aprende, <code>btop</code> = monitor de recursos visual, <code>fzf</code> = búsqueda fuzzy en todo.</span><span data-lang="en"><code>bat</code> = cat with syntax highlighting, <code>eza</code> = ls with icons and git, <code>fd</code> = instant find, <code>ripgrep</code> = grep 10x faster, <code>zoxide</code> = learning cd, <code>btop</code> = visual resource monitor, <code>fzf</code> = fuzzy search everywhere.</span>
     </div>
   </div>
 </div>
@@ -1059,11 +1168,11 @@ source ~/.bashrc</code></pre>
 <div class="section container">
   <div class="section-header">
     <div class="section-number">10</div>
-    <h2>AI Stack: Ollama, Whisper, modelos locales</h2>
+    <h2 data-lang="es">AI Stack: Ollama, Whisper, modelos locales</h2><h2 data-lang="en">AI Stack: Ollama, Whisper, local models</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🦙</span> Ollama (IA local ligera)</h3>
+    <h3><span class="icon">🦙</span><span data-lang="es"> Ollama (IA local ligera)</span><span data-lang="en"> Ollama (lightweight local AI)</span></h3>
     <pre><code># Instalación oficial
 curl -fsSL https://ollama.com/install.sh | sh
 
@@ -1083,13 +1192,13 @@ ollama run gemma3:4b "Resume los beneficios de Fedora para desarrolladores"
 sudo systemctl status ollama
 # API compatible con OpenAI en http://localhost:11434</code></pre>
     <div class="tip">
-      <strong>VRAM en Linux vs Windows</strong>
-      En Linux sin compositor pesado, tu 4060 tendrá ~7.5GB de VRAM disponible vs ~6.5-7GB en Windows. Esa diferencia real te permite correr modelos ligeros más cómodamente.
+      <strong data-lang="es">VRAM en Linux vs Windows</strong><strong data-lang="en">VRAM on Linux vs Windows</strong>
+      <span data-lang="es">En Linux sin compositor pesado, tu 4060 tendrá ~7.5GB de VRAM disponible vs ~6.5-7GB en Windows. Esa diferencia real te permite correr modelos ligeros más cómodamente.</span><span data-lang="en">On Linux without a heavy compositor, your 4060 will have ~7.5GB of VRAM available vs ~6.5-7GB on Windows. That real difference lets you run lightweight models more comfortably.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🎤</span> Whisper (Faster-Whisper con CUDA)</h3>
+    <h3><span class="icon">🎤</span><span data-lang="es"> Whisper (Faster-Whisper con CUDA)</span><span data-lang="en"> Whisper (Faster-Whisper with CUDA)</span></h3>
     <pre><code># Entorno dedicado con uv
 mkdir ~/ai-tools && cd ~/ai-tools
 uv init whisper-env && cd whisper-env
@@ -1105,7 +1214,7 @@ uv add faster-whisper
   </div>
 
   <div class="step">
-    <h3><span class="icon">🧠</span> LiteLLM (proxy unificado para APIs)</h3>
+    <h3><span class="icon">🧠</span><span data-lang="es"> LiteLLM (proxy unificado para APIs)</span><span data-lang="en"> LiteLLM (unified proxy for APIs)</span></h3>
     <pre><code># Instala LiteLLM
 uv tool install litellm[proxy]
 
@@ -1137,12 +1246,12 @@ litellm --config ~/.config/litellm/config.yaml --port 4000
 <div class="section container">
   <div class="section-header">
     <div class="section-number">11</div>
-    <h2>Configurar GRUB y flujo de dual boot</h2>
+    <h2 data-lang="es">Configurar GRUB y flujo de dual boot</h2><h2 data-lang="en">Configure GRUB and dual boot flow</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🔄</span> Verifica que Windows aparezca en GRUB</h3>
-    <p>Fedora detecta Windows automáticamente. Si no aparece:</p>
+    <h3><span class="icon">🔄</span><span data-lang="es"> Verifica que Windows aparezca en GRUB</span><span data-lang="en"> Verify Windows appears in GRUB</span></h3>
+    <p data-lang="es">Fedora detecta Windows automáticamente. Si no aparece:</p><p data-lang="en">Fedora detects Windows automatically. If it doesn't appear:</p>
     <pre><code># Instala os-prober
 sudo dnf install os-prober
 
@@ -1156,13 +1265,13 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 # Reinicia y verifica
 sudo reboot</code></pre>
     <div class="danger">
-      <strong>⚠ NUNCA uses /boot/efi/EFI/fedora/grub.cfg</strong>
-      En Fedora moderno con UEFI, esa ruta es solo un stub (puntero). Si la sobrescribes manualmente, romperás las actualizaciones automáticas de kernel. Siempre usa <code>/boot/grub2/grub.cfg</code>.
+      <strong data-lang="es">⚠ NUNCA uses /boot/efi/EFI/fedora/grub.cfg</strong><strong data-lang="en">⚠ NEVER use /boot/efi/EFI/fedora/grub.cfg</strong>
+      <span data-lang="es">En Fedora moderno con UEFI, esa ruta es solo un stub (puntero). Si la sobrescribes manualmente, romperás las actualizaciones automáticas de kernel. Siempre usa <code>/boot/grub2/grub.cfg</code>.</span><span data-lang="en">On modern Fedora with UEFI, that path is just a stub (pointer). If you overwrite it manually, you'll break automatic kernel updates. Always use <code>/boot/grub2/grub.cfg</code>.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">⏱️</span> Ajusta timeout y OS default</h3>
+    <h3><span class="icon">⏱️</span><span data-lang="es"> Ajusta timeout y OS default</span><span data-lang="en"> Adjust timeout and OS default</span></h3>
     <pre><code>sudo nano /etc/default/grub
 
 # Tiempo de espera
@@ -1180,8 +1289,9 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg</code></pre>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🕐</span> Arregla el reloj entre Windows y Linux</h3>
-    <p>Windows usa localtime, Linux usa UTC. Solución simple:</p>
+    <h3><span class="icon">🕐</span><span data-lang="es"> Arregla el reloj entre Windows y Linux</span><span data-lang="en"> Fix the clock between Windows and Linux</span></h3>
+    <p data-lang="es">Windows usa localtime, Linux usa UTC. Solución simple:</p>
+    <p data-lang="en">Windows uses localtime, Linux uses UTC. Simple fix:</p>
     <pre><code># En Fedora, usa localtime como Windows:
 sudo timedatectl set-local-rtc 1
 
@@ -1190,7 +1300,7 @@ sudo timedatectl set-local-rtc 1
   </div>
 
   <div class="step">
-    <h3><span class="icon">🎮</span> Flujo rápido: reiniciar a Windows desde Fedora</h3>
+    <h3><span class="icon">🎮</span><span data-lang="es"> Flujo rápido: reiniciar a Windows desde Fedora</span><span data-lang="en"> Quick flow: reboot to Windows from Fedora</span></h3>
     <pre><code># Reinicia directo a Windows (una sola vez)
 sudo grub2-reboot "Windows Boot Manager" && sudo reboot
 
@@ -1206,11 +1316,11 @@ grep -n "Windows" /boot/grub2/grub.cfg
 <div class="section container">
   <div class="section-header">
     <div class="section-number">12</div>
-    <h2>Productividad, dotfiles y troubleshooting</h2>
+    <h2 data-lang="es">Productividad, dotfiles y troubleshooting</h2><h2 data-lang="en">Productivity, dotfiles and troubleshooting</h2>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🛡️</span> Snapshots con btrfs (tu seguro de vida)</h3>
+    <h3><span class="icon">🛡️</span><span data-lang="es"> Snapshots con btrfs (tu seguro de vida)</span><span data-lang="en"> btrfs snapshots (your life insurance)</span></h3>
     <pre><code># Instala Timeshift para snapshots gráficos
 sudo dnf install timeshift
 
@@ -1223,7 +1333,7 @@ sudo dnf install timeshift
   </div>
 
   <div class="step">
-    <h3><span class="icon">📝</span> Shell y dotfiles</h3>
+    <h3><span class="icon">📝</span><span data-lang="es"> Shell y dotfiles</span><span data-lang="en"> Shell and dotfiles</span></h3>
     <pre><code># Zsh + Oh My Zsh (o Starship para algo más minimal)
 sudo dnf install zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
@@ -1240,49 +1350,99 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
   </div>
 
   <div class="step">
-    <h3><span class="icon">🔧</span> Troubleshooting común</h3>
+    <h3><span class="icon">🔧</span><span data-lang="es"> Troubleshooting común</span><span data-lang="en"> Common troubleshooting</span></h3>
     <div class="warning">
-      <strong>Pantalla negra después de instalar NVIDIA</strong>
-      Ve a TTY con <code>Ctrl + Alt + F2</code>, login, y ejecuta <code>sudo akmods --force && sudo dracut --force && sudo reboot</code>. Si persiste: <code>sudo dmesg | grep -i nvidia</code>.
+      <strong data-lang="es">Pantalla negra después de instalar NVIDIA</strong>
+      <strong data-lang="en">Black screen after installing NVIDIA</strong>
+      <span data-lang="es">Ve a TTY con <code>Ctrl + Alt + F2</code>, login, y ejecuta <code>sudo akmods --force && sudo dracut --force && sudo reboot</code>. Si persiste: <code>sudo dmesg | grep -i nvidia</code>.</span>
+      <span data-lang="en">Go to TTY with <code>Ctrl + Alt + F2</code>, login, and run <code>sudo akmods --force && sudo dracut --force && sudo reboot</code>. If it persists: <code>sudo dmesg | grep -i nvidia</code>.</span>
     </div>
     <div class="warning">
-      <strong>Windows no aparece en GRUB</strong>
-      Verifica <code>GRUB_DISABLE_OS_PROBER=false</code> en <code>/etc/default/grub</code> y regenera con <code>sudo grub2-mkconfig -o /boot/grub2/grub.cfg</code>. Nunca uses la ruta EFI directamente.
+      <strong data-lang="es">Windows no aparece en GRUB</strong>
+      <strong data-lang="en">Windows doesn't appear in GRUB</strong>
+      <span data-lang="es">Verifica <code>GRUB_DISABLE_OS_PROBER=false</code> en <code>/etc/default/grub</code> y regenera con <code>sudo grub2-mkconfig -o /boot/grub2/grub.cfg</code>. Nunca uses la ruta EFI directamente.</span>
+      <span data-lang="en">Verify <code>GRUB_DISABLE_OS_PROBER=false</code> in <code>/etc/default/grub</code> and regenerate with <code>sudo grub2-mkconfig -o /boot/grub2/grub.cfg</code>. Never use the EFI path directly.</span>
     </div>
     <div class="warning">
-      <strong>WiFi no funciona</strong>
-      Identifica tu chip con <code>lspci | grep -i network</code>. Intel funciona out-of-the-box. Broadcom puede necesitar <code>broadcom-wl</code> de RPM Fusion. Realtek varía según modelo.
+      <strong data-lang="es">WiFi no funciona</strong>
+      <strong data-lang="en">WiFi doesn't work</strong>
+      <span data-lang="es">Identifica tu chip con <code>lspci | grep -i network</code>. Intel funciona out-of-the-box. Broadcom puede necesitar <code>broadcom-wl</code> de RPM Fusion. Realtek varía según modelo.</span>
+      <span data-lang="en">Identify your chip with <code>lspci | grep -i network</code>. Intel works out-of-the-box. Broadcom may need <code>broadcom-wl</code> from RPM Fusion. Realtek varies by model.</span>
     </div>
     <div class="warning">
-      <strong>Docker no ve la GPU</strong>
-      <code>sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restart docker</code>. Test: <code>docker run --rm --gpus all nvidia/cuda:12.6.0-base-ubuntu22.04 nvidia-smi</code>.
+      <strong data-lang="es">Docker no ve la GPU</strong>
+      <strong data-lang="en">Docker doesn't see the GPU</strong>
+      <span data-lang="es"><code>sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restart docker</code>. Test: <code>docker run --rm --gpus all nvidia/cuda:12.6.0-base-ubuntu22.04 nvidia-smi</code>.</span>
+      <span data-lang="en"><code>sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restart docker</code>. Test: <code>docker run --rm --gpus all nvidia/cuda:12.6.0-base-ubuntu22.04 nvidia-smi</code>.</span>
     </div>
     <div class="warning">
-      <strong>Wayland con NVIDIA se siente lento</strong>
-      Asegúrate de que <code>nvidia-drm.modeset=1</code> esté en los parámetros del kernel (<code>cat /proc/cmdline</code>). Si persiste, prueba la sesión X11 desde la pantalla de login.
+      <strong data-lang="es">Wayland con NVIDIA se siente lento</strong>
+      <strong data-lang="en">Wayland with NVIDIA feels slow</strong>
+      <span data-lang="es">Asegúrate de que <code>nvidia-drm.modeset=1</code> esté en los parámetros del kernel (<code>cat /proc/cmdline</code>). Si persiste, prueba la sesión X11 desde la pantalla de login.</span>
+      <span data-lang="en">Make sure <code>nvidia-drm.modeset=1</code> is in the kernel parameters (<code>cat /proc/cmdline</code>). If it persists, try the X11 session from the login screen.</span>
     </div>
   </div>
 
   <div class="step">
-    <h3><span class="icon">🎯</span> Checklist final de rendimiento</h3>
+    <h3><span class="icon">🎯</span><span data-lang="es"> Checklist final de rendimiento</span><span data-lang="en"> Final performance checklist</span></h3>
     <ul class="checklist">
-      <li><strong>btrfs compresión:</strong> <code>sudo btrfs property get / compress</code> → debe decir zstd.</li>
-      <li><strong>NVIDIA KMS:</strong> <code>cat /proc/cmdline | grep nvidia-drm</code> → debe incluir <code>nvidia-drm.modeset=1</code>.</li>
-      <li><strong>zram activo:</strong> <code>swapon --show</code> → debe mostrar <code>/dev/zram0</code>.</li>
-      <li><strong>Driver NVIDIA cargado:</strong> <code>nvidia-smi</code> → muestra RTX 4060.</li>
-      <li><strong>Vulkan funcional:</strong> <code>vulkaninfo --summary</code> → muestra tu GPU.</li>
-      <li><strong>Docker + GPU:</strong> contenedor de test muestra <code>nvidia-smi</code>.</li>
-      <li><strong>Timeshift configurado:</strong> snapshot inicial creado.</li>
+      <li data-lang="es"><strong>btrfs compresión:</strong> <code>sudo btrfs property get / compress</code> → debe decir zstd.</li>
+      <li data-lang="en"><strong>btrfs compression:</strong> <code>sudo btrfs property get / compress</code> → should say zstd.</li>
+      <li data-lang="es"><strong>NVIDIA KMS:</strong> <code>cat /proc/cmdline | grep nvidia-drm</code> → debe incluir <code>nvidia-drm.modeset=1</code>.</li>
+      <li data-lang="en"><strong>NVIDIA KMS:</strong> <code>cat /proc/cmdline | grep nvidia-drm</code> → must include <code>nvidia-drm.modeset=1</code>.</li>
+      <li data-lang="es"><strong>zram activo:</strong> <code>swapon --show</code> → debe mostrar <code>/dev/zram0</code>.</li>
+      <li data-lang="en"><strong>zram active:</strong> <code>swapon --show</code> → should show <code>/dev/zram0</code>.</li>
+      <li data-lang="es"><strong>Driver NVIDIA cargado:</strong> <code>nvidia-smi</code> → muestra RTX 4060.</li>
+      <li data-lang="en"><strong>NVIDIA driver loaded:</strong> <code>nvidia-smi</code> → shows RTX 4060.</li>
+      <li data-lang="es"><strong>Vulkan funcional:</strong> <code>vulkaninfo --summary</code> → muestra tu GPU.</li>
+      <li data-lang="en"><strong>Vulkan working:</strong> <code>vulkaninfo --summary</code> → shows your GPU.</li>
+      <li data-lang="es"><strong>Docker + GPU:</strong> contenedor de test muestra <code>nvidia-smi</code>.</li>
+      <li data-lang="en"><strong>Docker + GPU:</strong> test container shows <code>nvidia-smi</code>.</li>
+      <li data-lang="es"><strong>Timeshift configurado:</strong> snapshot inicial creado.</li>
+      <li data-lang="en"><strong>Timeshift configured:</strong> initial snapshot created.</li>
     </ul>
   </div>
 </div>
 
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <div class="footer">
-  <div class="logo">Fedora 43 KDE + Windows 11 Dual Boot Guide</div>
-  <p>Optimizado para desarrollo de alto rendimiento — RTX 4060 / 32GB RAM</p>
-  <p style="margin-top: 8px;">Claude × Abril 2026</p>
+  <div class="logo" data-lang="es">Guía Dual Boot: Fedora 43 KDE + Windows 11</div>
+  <div class="logo" data-lang="en">Dual Boot Guide: Fedora 43 KDE + Windows 11</div>
+  <p data-lang="es">Optimizado para desarrollo de alto rendimiento — RTX 4060 / 32GB RAM</p>
+  <p data-lang="en">Optimized for high-performance development — RTX 4060 / 32GB RAM</p>
+  <p style="margin-top: 8px;" data-lang="es">Claude × Abril 2026</p>
+  <p style="margin-top: 8px;" data-lang="en">Claude × April 2026</p>
 </div>
 
+
+<script>
+(function() {
+  const html = document.documentElement;
+  const btnEs = document.getElementById('btn-es');
+  const btnEn = document.getElementById('btn-en');
+  const titleEl = document.querySelector('title');
+  const originalTitle = titleEl ? titleEl.textContent : '';
+
+  function setLang(lang) {
+    html.setAttribute('lang', lang);
+    localStorage.setItem('guia-lang', lang);
+    if (lang === 'es') {
+      btnEs.classList.add('active');
+      btnEn.classList.remove('active');
+      if (titleEl) titleEl.textContent = 'Guía Dual Boot: Fedora 43 KDE + Windows 11 — Dev & Performance Stack';
+    } else {
+      btnEn.classList.add('active');
+      btnEs.classList.remove('active');
+      if (titleEl) titleEl.textContent = 'Dual Boot Guide: Fedora 43 KDE + Windows 11 — Dev & Performance Stack';
+    }
+  }
+
+  const saved = localStorage.getItem('guia-lang');
+  if (saved === 'en') setLang('en');
+  else setLang('es');
+
+  window.setLang = setLang;
+})();
+</script>
 </body>
 </html>
