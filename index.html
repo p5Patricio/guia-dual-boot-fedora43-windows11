@@ -1,9 +1,51 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guía Dual Boot: Fedora 43 KDE + Windows 11 — Dev & Performance Stack</title>
+<title>Guía Dual Boot Fedora 43 KDE + Windows 11 — Configuración UEFI & Secure Boot</title>
+<meta name="description" content="Guía paso a paso para configurar Dual Boot de Fedora 43 KDE Plasma con Windows 11 en UEFI. Particionamiento manual Btrfs, Secure Boot, GRUB y optimización.">
+<meta name="keywords" content="Fedora 43, KDE Plasma, Windows 11, Dual Boot, UEFI, Btrfs, Secure Boot, Linux, Guía Fedora, Partitioning, GRUB">
+<meta name="author" content="p5Patricio">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://guia-dual-boot-fedora43-windows11.patodev.com/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://guia-dual-boot-fedora43-windows11.patodev.com/">
+<meta property="og:title" content="Guía Dual Boot Fedora 43 KDE + Windows 11 — Configuración UEFI">
+<meta property="og:description" content="Guía completa para instalar Fedora 43 KDE Plasma junto a Windows 11 sin riesgos. Particionado Btrfs, Secure Boot y configuración de GRUB.">
+<meta property="og:image" content="https://guia-dual-boot-fedora43-windows11.patodev.com/LogoDark.svg">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="PatoDev Guides">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://guia-dual-boot-fedora43-windows11.patodev.com/">
+<meta name="twitter:title" content="Guía Dual Boot Fedora 43 KDE + Windows 11">
+<meta name="twitter:description" content="Aprende a realizar Dual Boot entre Fedora 43 KDE y Windows 11 paso a paso.">
+<meta name="twitter:image" content="https://guia-dual-boot-fedora43-windows11.patodev.com/LogoDark.svg">
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Guía Definitiva Dual Boot: Fedora 43 KDE + Windows 11",
+  "description": "Guía completa paso a paso para instalar Fedora 43 KDE Plasma junto a Windows 11 en modo Dual Boot UEFI con Secure Boot y subvolúmenes Btrfs.",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "name": "p5Patricio"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PatoDev"
+  },
+  "mainEntityOfPage": "https://guia-dual-boot-fedora43-windows11.patodev.com/"
+}
+</script>
+
 <link rel="icon" type="image/svg+xml" href="LogoDark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
